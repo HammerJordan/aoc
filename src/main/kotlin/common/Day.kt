@@ -6,7 +6,7 @@ import kotlin.time.measureTime
 //Res//yearxxxx/Dayxx.txt
 
 abstract class Day(private val day: Int, private val year: Int) {
-    private val path: String get() = "year$year/Day${day.toString().padStart(2, '0')}.txt"
+    private val path: String get() = "/year$year/Day${day.toString().padStart(2, '0')}.txt"
 
 
 //    private val dayString get() = day.toString().padStart(2, '0')
@@ -19,7 +19,7 @@ abstract class Day(private val day: Int, private val year: Int) {
         this::class.java.getResource(path)?.readText() ?: throw Error("Could not find input file")
 
     fun run() {
-        val data = getInputText()
+        val data = getInputText().trimEnd()
         println("Part 1:")
 
         try {
